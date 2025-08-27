@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: grid;
+            place-items: center;
+        }
+        h3{
+            color: blue;
+        }
+        button{
+            color: white;
+            background-color: green;
+        }
+        #output{
+            width: 500px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h3>Body Mass Index</h3>
+        <input type="text" id="wetInp" placeholder="Enter Weight in kg"><br><br>
+        <input type="text" id="hetInp" placeholder="Enter Height in meters"><br><br>
+        <button onclick="checkBMI()">Calculate BMI</button>
+    </main>
+    <div id="output"></div>
+</body>
+</html>
+<script>
+//     Body mass index(BMI) is calculated as follows: bmi = weight in Kg / (height x height) in m2.
+//      Write a function which calculates bmi. BMI is used to broadly define different weight groups in adults 20 years old or older.
+//      Check if a person is underweight, normal, overweight or obese based the information given below.
+
+// The same groups apply to both men and women.
+// Underweight: BMI is less than 18.5
+// Normal weight: BMI is 18.5 to 24.9
+// Overweight: BMI is 25 to 29.9
+// Obese: BMI is 30 or more
+
+
+function checkBMI() {
+    let output = document.getElementById('output')
+    let wetInp = document.getElementById('wetInp').value.trim()
+    let hetInp = document.getElementById('hetInp').value.trim()
+
+    let BMI = +wetInp/(+hetInp * +hetInp)
+    console.log(BMI);
+    
+
+    if (!wetInp || !hetInp) {
+        alert('Invalid Input!');
+        return
+    }
+    if (isNaN(+wetInp) || isNaN(+hetInp)) {
+        alert('Please input your weight in kg and your height in metres.');
+        return
+    }
+    if (BMI < 16) {
+        output.innerHTML = `<h2>Your BMI is ${BMI}, you are extremely underweight, please seek immediate professional help.</h2>`;
+        return
+    }
+    if (BMI < 18.5) {
+        output.innerHTML = `<h2>Your BMI is ${BMI}, you are underweight.</h2>`;
+        return;
+    }
+        if (BMI >= 18.5 && BMI < 24.9) {
+        output.innerHTML = `<h2>Your BMI is ${BMI}, you have a normal weight.</h2>`;
+        return;
+    }
+        if (BMI >= 25 && BMI <= 29.9) {
+        output.innerHTML = `<h2>Your BMI is ${BMI}, you are overweight.</h2>`;
+        return;
+    }
+        if (BMI >= 30) {
+        output.innerHTML = `<h2>Your BMI is ${BMI}, you are obese.</h2>`;
+        return;
+    }
+        output.innerHTML = `${BMI} is extreme, please check inputs`
+           
+    }
+
+
+</script>
